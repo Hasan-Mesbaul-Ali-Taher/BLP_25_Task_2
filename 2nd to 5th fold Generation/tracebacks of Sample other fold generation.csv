@@ -1,0 +1,86 @@
+id,response,test_list,traceback
+1,"def remove_Occ(s, ch):
+    """"""
+    Remove the first and last occurrence of the character `ch` from the string `s`.
+    If `ch` occurs only once, that single occurrence is removed.
+    If `ch` does not occur, the original string is returned unchanged.
+    """"""
+    if len(ch) != 1:
+        raise ValueError(""ch must be a single character"")
+
+    first = s.find(ch)
+    if first == -1:
+        # character not found
+        return s
+
+    last = s.rfind(ch)
+
+    if first == last:
+        # only one occurrence
+        return s[:first] + s[first + 1:]
+
+    # remove both first and last occurrences
+    return s[:first] + s[first + 1:last] + s[last + 1:]","['assert remove_Occ(\""hello\"",\""l\"") == \""heo\""']",
+2,"def sort_matrix(matrix):
+    """"""
+    Return a new 2D list where the rows are sorted in ascending order
+    based on the sum of their elements. The original matrix is not modified.
+    """"""
+    # Create a shallow copy of each row to avoid modifying the original rows
+    copied_rows = [row[:] for row in matrix]
+    # Sort the copied rows by the sum of their elements
+    return sorted(copied_rows, key=sum)","['assert sort_matrix([[1, 2, 3], [2, 4, 5], [1, 1, 1]])==[[1, 1, 1], [1, 2, 3], [2, 4, 5]]']",
+3,"from collections import Counter
+
+def count_common(words):
+    """"""
+    Return a list of tuples (word, frequency) for the most common words,
+    sorted by descending frequency. If frequencies tie, preserve the
+    order of first appearance in the input list.
+    """"""
+    # Count frequencies
+    freq = Counter(words)
+
+    # Record first appearance index for each word
+    first_index = {}
+    for idx, word in enumerate(words):
+        if word not in first_index:
+            first_index[word] = idx
+
+    # Sort by frequency descending, then by first appearance
+    sorted_words = sorted(
+        freq.items(),
+        key=lambda item: (-item[1], first_index[item[0]])
+    )
+
+    return sorted_words","['assert count_common([\'red\',\'green\',\'black\',\'pink\',\'black\',\'white\',\'black\',\'eyes\',\'white\',\'black\',\'orange\',\'pink\',\'pink\',\'red\',\'red\',\'white\',\'orange\',\'white\',\""black\"",\'pink\',\'green\',\'green\',\'pink\',\'green\',\'pink\',\'white\',\'orange\',\""orange\"",\'red\']) == [(\'pink\', 6), (\'black\', 5), (\'white\', 5), (\'red\', 4)]']","Traceback (most recent call last):
+  File ""/tmp/ipykernel_19/2075906931.py"", line 95, in evaluate_combined_data
+    exec(assert_stmt, namespace)
+  File ""<string>"", line 1, in <module>
+AssertionError
+"
+4,"def find_Volume(base, height, length):
+    """"""
+    Calculate the volume of a triangular prism.
+
+    Parameters
+    ----------
+    base : int | float
+        Base of the triangular face.
+    height : int | float
+        Height of the triangular face.
+    length : int | float
+        Length of the prism.
+
+    Returns
+    -------
+    float
+        The volume of the prism.
+    """"""
+    return 0.5 * base * height * length","['assert find_Volume(10,8,6) == 240']",
+5,,"['assert split_lowerstring(\""AbCd\"")==[\'bC\',\'d\']']","Traceback (most recent call last):
+  File ""/tmp/ipykernel_19/2075906931.py"", line 95, in evaluate_combined_data
+    exec(assert_stmt, namespace)
+  File ""<string>"", line 1, in <module>
+NameError: name 'split_lowerstring' is not defined
+"
